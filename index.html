@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>WordMaster — стабильное напряжение и резервное питание · Донецк и Макеевка</title>
+		<meta
+			name="description"
+			content="Мигает свет, отключают электричество, встаёт котёл? Приедем, замерим напряжение и объясним человеческим языком. Замер бесплатно. Донецк и Макеевка."
+		/>
+		<meta name="theme-color" content="#F4EDE3" />
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%23F4EDE3' stroke='%23C87137' stroke-width='2'/%3E%3Cpolygon points='17,6 8,17 15,17 14,26 23,15 16,15' fill='%23C87137'/%3E%3C/svg%3E"
+		/>
+		<script>
+			;(function () {
+				try {
+					var s = localStorage.getItem('wm-v2-theme')
+					var t = s === 'dark' || s === 'light' ? s : 'light'
+					document.documentElement.setAttribute('data-theme', t)
+					var m = document.querySelector('meta[name="theme-color"]')
+					if (m) m.setAttribute('content', t === 'dark' ? '#12100E' : '#F4EDE3')
+				} catch (e) {}
+			})()
+		</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/v2.css" />
+		<script src="js/main.js" defer></script>
+		<script src="js/reviews.js" defer></script>
+	</head>
+	<body id="top">
+		<span class="grain" aria-hidden="true"></span>
+		<div class="ambient" aria-hidden="true">
+			<i></i>
+			<i></i>
+		</div>
+
+		<!-- ================= HEADER ================= -->
+		<header class="header" id="wmHeader">
+			<div class="wrap header__in">
+				<a href="#top" class="brand" aria-label="WordMaster — на главную">
+					<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+						<rect class="bm-plate" x="3" y="3" width="34" height="34" rx="3" />
+						<path class="bm-line" d="M7 11h26M7 29h26" />
+						<polygon class="bm-bolt" points="21,9 12,21 18,21 17,31 26,19 20,19" />
+					</svg>
+					<span class="brand__txt">
+						<span class="brand__name">WordMaster</span>
+						<span class="brand__sub">Донецк · Макеевка</span>
+					</span>
+				</a>
+
+				<nav class="header__nav" aria-label="Основная навигация">
+					<a href="catalog.html" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Каталог
+					</a>
+
+					<a href="#trust" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Гарантии
+					</a>
+					<a href="calculator.html" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Калькулятор
+					</a>
+					<a href="reviews.html" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Отзывы
+					</a>
+					<a href="#contacts" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Контакты
+					</a>
+				</nav>
+
+				<div class="header__act">
+					<a href="tel:+79491203890" class="header__tel">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path
+								d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+							/>
+						</svg>
+						+7 (949) 120-38-90
+					</a>
+					<button
+						class="knife"
+						type="button"
+						role="switch"
+						aria-checked="false"
+						aria-label="Включить тёмную тему"
+						title="Рубильник темы · Alt + T"
+						data-pos="day"
+					>
+						<svg viewBox="0 0 66 38" aria-hidden="true">
+							<rect class="knife__base" x="4" y="4" width="58" height="30" rx="2" />
+							<rect class="knife__iso" x="12" y="8" width="10" height="12" rx="2" />
+							<rect class="knife__iso" x="44" y="8" width="10" height="12" rx="2" />
+							<circle class="knife__contact" cx="17" cy="10" r="3" />
+							<circle class="knife__contact" cx="49" cy="10" r="3" />
+							<path class="knife__blade" d="M31 30 h4 l3 -20 h-10 z" />
+							<circle class="knife__pin" cx="33" cy="30" r="3.4" />
+							<text class="knife__txt" x="10" y="34">ДЕНЬ</text>
+							<text class="knife__txt" x="42" y="34">НОЧЬ</text>
+							<g class="knife__arc"><path d="M22 12 l6 -4 l-3 5 l7 -3" /></g>
+						</svg>
+					</button>
+					<button class="btn btn--cu btn--sm header__cta" id="headerCta" type="button">
+						Вызвать инженера
+					</button>
+					<button
+						class="burger"
+						id="wmBurger"
+						type="button"
+						aria-expanded="false"
+						aria-controls="wmMenu"
+						aria-label="Открыть меню"
+					>
+						<i></i>
+						<i></i>
+						<i></i>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<!-- ================= МОБИЛЬНОЕ МЕНЮ ================= -->
+		<div class="menu" id="wmMenu" aria-hidden="true">
+			<nav class="menu__block" aria-label="Мобильная навигация">
+				<a href="catalog.html" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Каталог
+				</a>
+
+				<a href="#trust" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Гарантии
+				</a>
+				<a href="calculator.html" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Калькулятор
+				</a>
+				<a href="reviews.html" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Отзывы
+				</a>
+				<a href="#contacts" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Контакты
+				</a>
+			</nav>
+			<div class="menu__lead">
+				<div class="menu__row">
+					<span>Тема оформления</span>
+					<button
+						class="knife"
+						type="button"
+						role="switch"
+						aria-checked="false"
+						aria-label="Включить тёмную тему"
+						data-pos="day"
+					>
+						<svg viewBox="0 0 66 38" aria-hidden="true">
+							<rect class="knife__base" x="4" y="4" width="58" height="30" rx="2" />
+							<rect class="knife__iso" x="12" y="8" width="10" height="12" rx="2" />
+							<rect class="knife__iso" x="44" y="8" width="10" height="12" rx="2" />
+							<circle class="knife__contact" cx="17" cy="10" r="3" />
+							<circle class="knife__contact" cx="49" cy="10" r="3" />
+							<path class="knife__blade" d="M31 30 h4 l3 -20 h-10 z" />
+							<circle class="knife__pin" cx="33" cy="30" r="3.4" />
+							<text class="knife__txt" x="10" y="34">ДЕНЬ</text>
+							<text class="knife__txt" x="42" y="34">НОЧЬ</text>
+							<g class="knife__arc"><path d="M22 12 l6 -4 l-3 5 l7 -3" /></g>
+						</svg>
+					</button>
+				</div>
+				<a href="tel:+79491203890" class="menu__tel">+7 (949) 120-38-90</a>
+				<button class="btn btn--cu btn--full" id="menuCta" type="button">Вызвать инженера</button>
+			</div>
+		</div>
+
+		<main>
+			<!-- ================= ГЛАВНЫЙ ЭКРАН ================= -->
+			<section class="hero">
+				<div class="wrap">
+					<div class="hero__grid">
+						<div>
+							<span class="hero__tag">
+								<i aria-hidden="true"></i>
+								Донецк · Макеевка · с 2014 года
+							</span>
+							<h1 class="hero__title">
+								<span>Чтобы дома</span>
+								<span><em>горел свет</em></span>
+							</h1>
+							<p class="hero__sub">
+								Мигает свет, отключают электричество, встаёт котёл? Приедем, замерим напряжение и
+								объясним человеческим языком, что происходит и что с этим делать.
+							</p>
+							<div class="hero__act">
+								<button class="lever" id="heroCta" type="button">
+									<span class="lever__pivot" aria-hidden="true">
+										<svg viewBox="0 0 24 24">
+											<circle cx="12" cy="19" r="3" />
+											<path d="M12 16 L17 5" />
+										</svg>
+									</span>
+									<span class="lever__label">
+										<b>Вызвать инженера</b>
+										<i>замер и расчёт — 0 ₽</i>
+									</span>
+								</button>
+								<a href="tel:+79491203890" class="hero__tel">или просто позвонить</a>
+							</div>
+							<p class="hero__facts">
+								<span>
+									<b>12 лет</b>
+									на объектах
+								</span>
+								<span>
+									<b>3400+</b>
+									систем под защитой
+								</span>
+								<span>
+									<b>3 года</b>
+									гарантия на монтаж
+								</span>
+							</p>
+						</div>
+
+						<div class="hero__art">
+							<div class="cluster">
+								<div class="cluster__head">
+									<span class="cluster__name">Контрольная панель</span>
+									<span class="cluster__pill">
+										<i aria-hidden="true"></i>
+										Стабилизатор работает
+									</span>
+								</div>
+								<div class="cluster__grid" id="wmDials"></div>
+								<p class="cluster__plate">WordMaster · Донецк · стенд WM-2026 · кл. 1,5</p>
+								<p class="cluster__cap">
+									Слева — что приходит из городской сети, в центре — что получает ваш дом. Панель
+									декоративная: она просто показывает, чем мы занимаемся.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ================= ЧТО БЕСПОКОИТ ================= -->
+			<section class="sec" id="pick">
+				<div class="wrap">
+					<div class="sec-head">
+						<span class="eyebrow">Узнаёте свою ситуацию?</span>
+						<h2 class="h2">Что у вас происходит</h2>
+						<p class="lead">
+							Разбираться в киловаттах не нужно. Выберите то, что похоже — инженер приедет и
+							разберётся на месте.
+						</p>
+					</div>
+					<div class="pick-grid" id="wmPick"></div>
+					<div class="pick-foot">
+						<p class="pick-note" id="wmPickNote">
+							Можно ничего не выбирать — инженер разберётся на месте
+						</p>
+						<button class="btn btn--cu" id="pickCta" type="button">
+							Вызвать инженера
+							<svg
+								class="btn__ar"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<line x1="5" y1="12" x2="19" y2="12" />
+								<polyline points="12 5 19 12 12 19" />
+							</svg>
+						</button>
+					</div>
+				</div>
+			</section>
+
+			<!-- ================= КАК РАБОТАЕМ ================= -->
+			<section class="sec sec--alt" id="process">
+				<div class="wrap">
+					<div class="sec-head">
+						<span class="eyebrow">Прозрачный порядок</span>
+						<h2 class="h2">Четыре шага — и вопрос закрыт</h2>
+						<p class="lead">
+							Никаких случайных монтажников. Только инженеры с допуском до 1000 В и договор, где
+							цена зафиксирована до начала работ.
+						</p>
+					</div>
+					<ol class="steps">
+						<li class="step hue--cu">
+							<span class="step__n">01</span>
+							<h3 class="step__t">Звонок и выезд</h3>
+							<p class="step__d">
+								Перезваниваем, уточняем, что беспокоит, и согласуем время. Выезд по Донецку и
+								Макеевке — бесплатно.
+							</p>
+							<span class="step__time">15 минут</span>
+						</li>
+						<li class="step hue--ar">
+							<span class="step__n">02</span>
+							<h3 class="step__t">Замер на месте</h3>
+							<p class="step__d">
+								Прибор пишет напряжение сутки. Проверяем щиток тепловизором и контур заземления.
+								График остаётся у вас.
+							</p>
+							<span class="step__time">1 день</span>
+						</li>
+						<li class="step hue--br">
+							<span class="step__n">03</span>
+							<h3 class="step__t">Цена и договор</h3>
+							<p class="step__d">
+								Называем сумму и фиксируем в договоре. Если оборудование не нужно — так и говорим,
+								без навязывания.
+							</p>
+							<span class="step__time">в тот же день</span>
+						</li>
+						<li class="step hue--pa">
+							<span class="step__n">04</span>
+							<h3 class="step__t">Монтаж и сдача</h3>
+							<p class="step__d">
+								Привозим всё сами, ставим, проверяем под нагрузкой. Показываем, как пользоваться,
+								отдаём гарантию.
+							</p>
+							<span class="step__time">4–8 часов</span>
+						</li>
+					</ol>
+				</div>
+			</section>
+
+			<!-- ================= ГАРАНТИИ ================= -->
+			<section class="sec" id="trust">
+				<div class="wrap">
+					<div class="sec-head">
+						<span class="eyebrow">Почему нам можно верить</span>
+						<h2 class="h2">Инженерные стандарты, а не обещания</h2>
+						<p class="lead">
+							Электрика не прощает компромиссов. Вот правила, которые мы соблюдаем на каждом объекте
+							— их можно проверить.
+						</p>
+					</div>
+
+					<div class="trust__plates">
+						<div class="plate">
+							<span class="plate__rivets" aria-hidden="true">
+								<i></i>
+								<i></i>
+								<i></i>
+								<i></i>
+							</span>
+							<span class="plate__v"><span data-count="12">0</span></span>
+							<span class="plate__l">лет на объектах</span>
+						</div>
+						<div class="plate">
+							<span class="plate__rivets" aria-hidden="true">
+								<i></i>
+								<i></i>
+								<i></i>
+								<i></i>
+							</span>
+							<span class="plate__v">
+								<span data-count="3400">0</span>
+								+
+							</span>
+							<span class="plate__l">систем под защитой</span>
+						</div>
+						<div class="plate">
+							<span class="plate__rivets" aria-hidden="true">
+								<i></i>
+								<i></i>
+								<i></i>
+								<i></i>
+							</span>
+							<span class="plate__v">IV</span>
+							<span class="plate__l">группа допуска до 1000 В</span>
+						</div>
+					</div>
+
+					<ul class="stds">
+						<li class="std hue--cu">
+							<span class="std__i" aria-hidden="true">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M4 7h16M4 12h16M4 17h16" />
+								</svg>
+							</span>
+							<div>
+								<span class="std__badge">ГОСТ 31996-2012</span>
+								<h3 class="std__t">Честное сечение кабеля</h3>
+								<p class="std__d">
+									Только медный негорючий ВВГнг(А)-LS по ГОСТ. Никаких усечённых ТУ-кабелей и
+									перегрева изоляции.
+								</p>
+							</div>
+						</li>
+						<li class="std hue--ar">
+							<span class="std__i" aria-hidden="true">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+									<path d="m9 12 2 2 4-4" />
+								</svg>
+							</span>
+							<div>
+								<span class="std__badge">6–10 кА</span>
+								<h3 class="std__t">Оригинальная автоматика</h3>
+								<p class="std__d">
+									Автоматы, УЗИП и рубильники — у официальных дистрибьюторов, с паспортами и
+									сертификатами.
+								</p>
+							</div>
+						</li>
+						<li class="std hue--br">
+							<span class="std__i" aria-hidden="true">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<rect x="3" y="3" width="18" height="18" rx="2" />
+									<path d="M7 8h2M7 12h2M7 16h2M13 8h4M13 12h4" />
+								</svg>
+							</span>
+							<div>
+								<span class="std__badge">ПУЭ 7 изд.</span>
+								<h3 class="std__t">Сборка щита по нормам</h3>
+								<p class="std__d">
+									Опрессовка всех жил наконечниками НШВИ динамометрическим инструментом. Маркировка
+									фаз, нуля и PE.
+								</p>
+							</div>
+						</li>
+						<li class="std hue--pa">
+							<span class="std__i" aria-hidden="true">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<circle cx="12" cy="19" r="3" />
+									<path d="M12 16 L17 5" />
+								</svg>
+							</span>
+							<div>
+								<span class="std__badge">Байпас 1-0-2</span>
+								<h3 class="std__t">Обслуживание без отключения</h3>
+								<p class="std__d">
+									Трёхпозиционный переключатель в каждой системе: через пять лет обслужите
+									оборудование, не обесточивая дом.
+								</p>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<!-- ================= ФИНАЛ ================= -->
+			<section class="sec">
+				<div class="wrap">
+					<div class="final">
+						<div class="final__t">
+							<h2>Начнём с бесплатного замера</h2>
+							<p>
+								Инженер приедет с прибором, снимет напряжение за сутки и объяснит на месте. Примерно
+								каждому пятому мы говорим: у вас всё в порядке, ставить ничего не нужно.
+							</p>
+						</div>
+						<div class="final__a">
+							<button class="btn btn--cu" id="finalCta" type="button">Вызвать инженера</button>
+							<a href="tel:+79491203890" class="btn btn--ghost">+7 (949) 120-38-90</a>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- ================= ПОДВАЛ ================= -->
+		<footer class="foot" id="contacts">
+			<div class="wrap">
+				<div class="foot__grid">
+					<div class="foot__col foot__col--brand">
+						<a href="#top" class="brand">
+							<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+								<rect class="bm-plate" x="3" y="3" width="34" height="34" rx="3" />
+								<path class="bm-line" d="M7 11h26M7 29h26" />
+								<polygon class="bm-bolt" points="21,9 12,21 18,21 17,31 26,19 20,19" />
+							</svg>
+							<span class="brand__txt">
+								<span class="brand__name">WordMaster</span>
+								<span class="brand__sub">Донецк · Макеевка</span>
+							</span>
+						</a>
+						<p class="foot__about">
+							Инженерный подряд: замер сети, проект, сборка щитов, монтаж и сервис систем
+							гарантированного электроснабжения.
+						</p>
+					</div>
+
+					<nav class="foot__col" aria-label="Разделы">
+						<h3 class="foot__h">Разделы</h3>
+						<div class="foot__block">
+							<a href="#pick" class="term">
+								<span class="term__screw" aria-hidden="true">
+									<svg viewBox="0 0 20 20">
+										<circle cx="10" cy="10" r="8.4" />
+										<circle cx="10" cy="10" r="5" />
+										<path d="M6.4 10h7.2" />
+									</svg>
+								</span>
+								Что беспокоит
+							</a>
+							<a href="#process" class="term">
+								<span class="term__screw" aria-hidden="true">
+									<svg viewBox="0 0 20 20">
+										<circle cx="10" cy="10" r="8.4" />
+										<circle cx="10" cy="10" r="5" />
+										<path d="M6.4 10h7.2" />
+									</svg>
+								</span>
+								Как работаем
+							</a>
+							<a href="#trust" class="term">
+								<span class="term__screw" aria-hidden="true">
+									<svg viewBox="0 0 20 20">
+										<circle cx="10" cy="10" r="8.4" />
+										<circle cx="10" cy="10" r="5" />
+										<path d="M6.4 10h7.2" />
+									</svg>
+								</span>
+								Гарантии
+							</a>
+						</div>
+					</nav>
+
+					<div class="foot__col">
+						<h3 class="foot__h">Контакты</h3>
+						<div class="foot__c">
+							<div>
+								<span class="foot__l">Телефон инженера</span>
+								<a href="tel:+79491203890" class="foot__v foot__v--big">+7 (949) 120-38-90</a>
+							</div>
+							<div>
+								<span class="foot__l">Почта</span>
+								<a href="mailto:zakaz@wordmaster.ru" class="foot__v">zakaz@wordmaster.ru</a>
+							</div>
+							<div>
+								<span class="foot__l">Офис</span>
+								<span class="foot__v foot__v--sm">Донецк, ул. Артёма, 128, офис 304</span>
+							</div>
+							<div>
+								<span class="foot__l">Склад</span>
+								<span class="foot__v foot__v--sm">Макеевка, ул. Московская, 44</span>
+							</div>
+							<p class="foot__region">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+									<circle cx="12" cy="10" r="3" />
+								</svg>
+								<span>
+									Работаем только в
+									<b>Донецке и Макеевке</b>
+									и пригороде до 30 км. Пн–Вс 9:00–21:00.
+								</span>
+							</p>
+							<div class="foot__msg">
+								<a href="https://t.me/wordmaster_dn" target="_blank" rel="noopener noreferrer">
+									Telegram
+								</a>
+								<a href="https://wa.me/79491203890" target="_blank" rel="noopener noreferrer">
+									WhatsApp
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="foot__bot">
+					<div>
+						<p class="foot__copy">
+							©
+							<span id="wmYear">2026</span>
+							«WordMaster». Все права защищены.
+						</p>
+						<p class="foot__req">Донецк · Макеевка · Пн–Вс 9:00–21:00</p>
+					</div>
+					<a href="#top" class="foot__up">
+						<span>Наверх</span>
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.4"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<line x1="12" y1="19" x2="12" y2="5" />
+							<polyline points="5 12 12 5 19 12" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		</footer>
+
+		<!-- ================= НИЖНЯЯ ПАНЕЛЬ ================= -->
+		<div class="bar">
+			<button class="bar__main" id="barCta" type="button">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+					<path d="m9 12 2 2 4-4" />
+				</svg>
+				<span>Вызвать инженера</span>
+			</button>
+			<a href="tel:+79491203890" class="bar__call" aria-label="Позвонить инженеру">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path
+						d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+					/>
+				</svg>
+			</a>
+		</div>
+
+		<!-- ================= НАРЯД-ЗАКАЗ ================= -->
+		<div
+			class="modal"
+			id="wmModal"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="wmTitle"
+			aria-hidden="true"
+		>
+			<div class="modal__panel" id="wmPanel">
+				<button class="modal__x" id="wmClose" type="button" aria-label="Закрыть">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.2"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<line x1="18" y1="6" x2="6" y2="18" />
+						<line x1="6" y1="6" x2="18" y2="18" />
+					</svg>
+				</button>
+
+				<div class="order" id="wmForm">
+					<div class="order__form">
+						<div class="order__head">
+							<span class="order__eyebrow">Наряд-заказ · выезд 0 ₽</span>
+							<h2 class="order__title" id="wmTitle">Вызов инженера</h2>
+							<p class="order__sub">
+								Инженер приезжает с прибором, измеряет напряжение и объясняет, что происходит. Ни к
+								чему не обязывает.
+							</p>
+							<div class="order__help">
+								<span>
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2.6"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M20 6 9 17l-5-5" />
+									</svg>
+									Замер напряжения
+								</span>
+								<span>
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2.6"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M20 6 9 17l-5-5" />
+									</svg>
+									Проверка щитка
+								</span>
+								<span>
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2.6"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M20 6 9 17l-5-5" />
+									</svg>
+									Честный вывод
+								</span>
+							</div>
+						</div>
+
+						<form id="wmLead" novalidate>
+							<div class="field" id="gTask">
+								<span class="field__l">Что беспокоит</span>
+								<div class="opt-grid" id="wmOpts" role="group" aria-label="Тип задачи"></div>
+								<span class="field__err">
+									Выберите, что беспокоит — так инженер приедет подготовленным
+								</span>
+							</div>
+
+							<div class="field">
+								<label class="field__l" for="wmText">
+									Опишите ситуацию
+									<span style="text-transform: none; letter-spacing: 0; color: var(--tx-3)">
+										— необязательно
+									</span>
+								</label>
+								<textarea
+									class="ta"
+									id="wmText"
+									maxlength="600"
+									placeholder="По вечерам свет тускнеет, котёл встаёт с ошибкой. Дом на Артёма, проводка старая…"
+								></textarea>
+								<span class="ta-foot">
+									<span>Пишите как рассказали бы соседке</span>
+									<span id="wmCount">0 / 600</span>
+								</span>
+							</div>
+
+							<div class="field">
+								<span class="field__l">Куда ехать</span>
+								<div class="seg" id="wmCity" role="group" aria-label="Город выезда">
+									<button type="button" data-city="donetsk" aria-pressed="true">Донецк</button>
+									<button type="button" data-city="makeevka" aria-pressed="false">Макеевка</button>
+									<button type="button" data-city="suburb" aria-pressed="false">
+										Пригород до 30 км
+									</button>
+								</div>
+							</div>
+
+							<div class="field">
+								<span class="field__l">Как с вами связаться</span>
+								<div class="field__row">
+									<div id="gName">
+										<input
+											class="input"
+											type="text"
+											id="wmName"
+											placeholder="Как вас зовут"
+											autocomplete="given-name"
+											aria-label="Как вас зовут"
+										/>
+										<span class="field__err" style="margin-top: 0.3rem">Хотя бы две буквы</span>
+									</div>
+									<div id="gPhone">
+										<input
+											class="input"
+											type="tel"
+											id="wmPhone"
+											placeholder="+7 (___) ___-__-__"
+											inputmode="tel"
+											aria-label="Телефон"
+										/>
+										<span class="field__err" style="margin-top: 0.3rem">
+											Введите корректный номер
+										</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="field" id="gOk">
+								<label class="check">
+									<input type="checkbox" id="wmOk" />
+									<span class="check__box" aria-hidden="true"></span>
+									<span>
+										Согласен на обработку персональных данных и с политикой конфиденциальности
+									</span>
+								</label>
+								<span class="field__err">Без согласия мы не можем принять заявку</span>
+							</div>
+
+							<button class="btn btn--cu btn--full" id="wmSubmit" type="submit">
+								<span id="wmSubmitText">Отправить наряд</span>
+								<span class="spin" id="wmSpin" aria-hidden="true"></span>
+							</button>
+							<p class="privacy">
+								Перезвоним в течение 15 минут в рабочее время. Никаких рассылок.
+							</p>
+						</form>
+					</div>
+
+					<aside class="order__side" aria-label="Что будет дальше">
+						<p class="side__h">Что будет дальше</p>
+						<ol class="side__steps">
+							<li>
+								<b>1</b>
+								<span>
+									Инженер перезвонит
+									<i>в течение 15 минут, Пн–Вс 9:00–21:00</i>
+								</span>
+							</li>
+							<li>
+								<b>2</b>
+								<span>
+									Приедет с прибором
+									<i>Донецк, Макеевка и пригород до 30 км</i>
+								</span>
+							</li>
+							<li>
+								<b>3</b>
+								<span>
+									Покажет график и объяснит
+									<i>что происходит и что с этим делать</i>
+								</span>
+							</li>
+						</ol>
+						<span class="side__stamp">
+							<b>Замер бесплатно</b>
+							<small>WORDMASTER · ДОНЕЦК</small>
+						</span>
+						<p class="side__note">
+							<b>С чем приедет инженер</b>
+							Анализатор качества электроэнергии, тепловизор и мегаомметр для проверки заземления.
+							Всё поверенное.
+						</p>
+						<p class="side__note">
+							<b>Что подготовить</b>
+							Доступ к щитку и, если есть, счёт за электричество за последний месяц. Больше ничего
+							не нужно.
+						</p>
+					</aside>
+				</div>
+
+				<div class="done" id="wmDone" hidden>
+					<span class="done__i" aria-hidden="true">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.4"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M20 6 9 17l-5-5" />
+						</svg>
+					</span>
+					<h2 class="order__title" style="margin: 0">Наряд оформлен</h2>
+					<p class="order__sub" style="margin: 0">
+						Инженер уже видит вашу заявку. Позвонит с номера +7 (949) 120-38-90.
+					</p>
+					<dl class="done__grid">
+						<div class="done__cell">
+							<dt>Номер наряда</dt>
+							<dd id="doneNo">—</dd>
+						</div>
+						<div class="done__cell">
+							<dt>Позвоним до</dt>
+							<dd id="doneCall">—</dd>
+						</div>
+						<div class="done__cell">
+							<dt>Куда</dt>
+							<dd id="doneCity">—</dd>
+						</div>
+						<div class="done__cell">
+							<dt>Инженер</dt>
+							<dd id="doneEng">—</dd>
+						</div>
+						<div class="done__cell" style="grid-column: 1/-1">
+							<dt>Задача</dt>
+							<dd id="doneTask">—</dd>
+						</div>
+					</dl>
+					<p class="done__note">
+						Пока ждёте звонка — обеспечьте доступ к щитку. Если он в запертом помещении или на
+						улице, скажите об этом инженеру по телефону.
+					</p>
+					<div class="done__a">
+						<a href="tel:+79491203890" class="btn btn--ghost">Позвонить сейчас</a>
+						<button class="btn btn--cu" id="wmDoneClose" type="button">Хорошо</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<span class="sr" id="wmLive" aria-live="polite"></span>
+	</body>
+</html>

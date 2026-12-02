@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Калькулятор электроэнергии и нагрузки — WordMaster · Донецк и Макеевка</title>
+		<meta
+			name="description"
+			content="Профессиональный расчёт электропотребления: установленная и расчётная нагрузка, кВт·ч за сутки, месяц и год, стоимость по вашим тарифам, ток, cos φ, распределение по фазам. Реалистичные режимы работы приборов."
+		/>
+		<meta name="theme-color" content="#F4EDE3" />
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%23F4EDE3' stroke='%23C87137' stroke-width='2'/%3E%3Cpolygon points='17,6 8,17 15,17 14,26 23,15 16,15' fill='%23C87137'/%3E%3C/svg%3E"
+		/>
+		<script>
+			;(function () {
+				try {
+					var s = localStorage.getItem('wm-v2-theme')
+					var t = s === 'dark' || s === 'light' ? s : 'light'
+					document.documentElement.setAttribute('data-theme', t)
+					var m = document.querySelector('meta[name="theme-color"]')
+					if (m) m.setAttribute('content', t === 'dark' ? '#12100E' : '#F4EDE3')
+				} catch (e) {}
+			})()
+		</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/calc.css" />
+		<script src="js/calc-core.js" defer></script>
+		<script src="js/calc.js" defer></script>
+	</head>
+	<body id="top">
+		<span class="grain" aria-hidden="true"></span>
+		<div class="ambient" aria-hidden="true">
+			<i></i>
+			<i></i>
+		</div>
+
+		<header class="header" id="wmHeader">
+			<div class="wrap header__in">
+				<a href="index.html" class="brand" aria-label="WordMaster — на главную">
+					<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+						<rect class="bm-plate" x="3" y="3" width="34" height="34" rx="3" />
+						<path class="bm-line" d="M7 11h26M7 29h26" />
+						<polygon class="bm-bolt" points="21,9 12,21 18,21 17,31 26,19 20,19" />
+					</svg>
+					<span class="brand__txt">
+						<span class="brand__name">WordMaster</span>
+						<span class="brand__sub">Расчёт электроэнергии</span>
+					</span>
+				</a>
+
+				<nav class="header__nav" aria-label="Навигация калькулятора">
+					<a href="index.html" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Главная
+					</a>
+					<a href="#s1" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Объект
+					</a>
+					<a href="#s2" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Приборы
+					</a>
+					<a href="#s3" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Режимы
+					</a>
+					<a href="#s4" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Тариф
+					</a>
+					<a href="#results" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Результаты
+					</a>
+				</nav>
+
+				<div class="header__act">
+					<button
+						class="knife"
+						type="button"
+						role="switch"
+						aria-checked="false"
+						aria-label="Переключить тему"
+						title="Тема · Alt + T"
+						data-pos="day"
+					>
+						<svg viewBox="0 0 66 38" aria-hidden="true">
+							<rect class="knife__base" x="4" y="4" width="58" height="30" rx="2" />
+							<rect class="knife__iso" x="12" y="8" width="10" height="12" rx="2" />
+							<rect class="knife__iso" x="44" y="8" width="10" height="12" rx="2" />
+							<circle class="knife__contact" cx="17" cy="10" r="3" />
+							<circle class="knife__contact" cx="49" cy="10" r="3" />
+							<path class="knife__blade" d="M31 30 h4 l3 -20 h-10 z" />
+							<circle class="knife__pin" cx="33" cy="30" r="3.4" />
+							<text class="knife__txt" x="10" y="34">ДЕНЬ</text>
+							<text class="knife__txt" x="42" y="34">НОЧЬ</text>
+							<g class="knife__arc"><path d="M22 12 l6 -4 l-3 5 l7 -3" /></g>
+						</svg>
+					</button>
+					<button class="btn btn--cu btn--sm" id="wmPdf" type="button">Скачать PDF</button>
+					<button
+						class="burger"
+						id="wmBurger"
+						type="button"
+						aria-expanded="false"
+						aria-controls="wmMenu"
+						aria-label="Открыть меню"
+					>
+						<i></i>
+						<i></i>
+						<i></i>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<div class="menu" id="wmMenu" aria-hidden="true">
+			<nav class="menu__block" aria-label="Мобильная навигация">
+				<a href="index.html" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Главная
+				</a>
+				<a href="#s1" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					1 · Объект
+				</a>
+				<a href="#s2" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					2 · Каталог приборов
+				</a>
+				<a href="#s3" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					3 · Режимы работы
+				</a>
+				<a href="#s4" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					4 · Тариф
+				</a>
+				<a href="#s5" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					5 · Сеть и параметры
+				</a>
+				<a href="#results" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Результаты и графики
+				</a>
+				<a href="#tools" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Сохранение и экспорт
+				</a>
+				<a href="index.html" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					На главную
+				</a>
+			</nav>
+			<div class="menu__row">
+				<span>Тема оформления</span>
+				<button
+					class="knife"
+					type="button"
+					role="switch"
+					aria-checked="false"
+					aria-label="Переключить тему"
+					data-pos="day"
+				>
+					<svg viewBox="0 0 66 38" aria-hidden="true">
+						<rect class="knife__base" x="4" y="4" width="58" height="30" rx="2" />
+						<rect class="knife__iso" x="12" y="8" width="10" height="12" rx="2" />
+						<rect class="knife__iso" x="44" y="8" width="10" height="12" rx="2" />
+						<circle class="knife__contact" cx="17" cy="10" r="3" />
+						<circle class="knife__contact" cx="49" cy="10" r="3" />
+						<path class="knife__blade" d="M31 30 h4 l3 -20 h-10 z" />
+						<circle class="knife__pin" cx="33" cy="30" r="3.4" />
+						<text class="knife__txt" x="10" y="34">ДЕНЬ</text>
+						<text class="knife__txt" x="42" y="34">НОЧЬ</text>
+						<g class="knife__arc"><path d="M22 12 l6 -4 l-3 5 l7 -3" /></g>
+					</svg>
+				</button>
+			</div>
+		</div>
+
+		<main>
+			<section class="hero">
+				<div class="wrap">
+					<nav class="hero__crumb" aria-label="Хлебные крошки">
+						<a href="index.html">WordMaster</a>
+						<span aria-hidden="true">/</span>
+						<span>Калькулятор</span>
+					</nav>
+					<div class="hero__grid">
+						<div>
+							<span class="hero__tag">
+								<i aria-hidden="true"></i>
+								Инженерное расчётное ядро · самопроверка формул
+							</span>
+							<h1 class="hero__title">
+								Калькулятор
+								<br />
+								<em>электроэнергии и нагрузки</em>
+							</h1>
+							<p class="hero__sub">
+								Считаем два разных вопроса:
+								<b>какая мощность нужна</b>
+								для одновременной работы приборов и
+								<b>сколько киловатт-часов</b>
+								они реально потребляют. Холодильник не работает круглосуточно на полной мощности,
+								чайник включается на минуты, а стиральная машина расходует энергию программой —
+								калькулятор это учитывает.
+							</p>
+						</div>
+						<div class="hero__strip">
+							<div class="hs hue--cu">
+								<b id="hInst">0</b>
+								<span>кВт установленная</span>
+							</div>
+							<div class="hs hue--em">
+								<b id="hCalc">0</b>
+								<span>кВт расчётная</span>
+							</div>
+							<div class="hs hue--pa">
+								<b id="hMonth">0</b>
+								<span>кВт·ч за месяц</span>
+							</div>
+							<div class="hs hue--br">
+								<b id="hCost">—</b>
+								<span>стоимость/мес</span>
+								<small id="hCur">тариф не задан</small>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<div class="prog">
+				<div class="wrap prog__in">
+					<div class="prog__steps">
+						<a href="#s1" class="pstep" data-step-dot="s1">
+							<i aria-hidden="true"></i>
+							Объект
+						</a>
+						<a href="#s2" class="pstep" data-step-dot="s2">
+							<i aria-hidden="true"></i>
+							Приборы
+						</a>
+						<a href="#s3" class="pstep" data-step-dot="s3">
+							<i aria-hidden="true"></i>
+							Режимы
+						</a>
+						<a href="#s4" class="pstep" data-step-dot="s4">
+							<i aria-hidden="true"></i>
+							Тариф
+						</a>
+						<a href="#s5" class="pstep" data-step-dot="s5">
+							<i aria-hidden="true"></i>
+							Сеть
+						</a>
+					</div>
+					<span class="prog__bar" aria-hidden="true"><span id="wmProgress"></span></span>
+					<span class="prog__txt" id="wmProgressTxt">0 из 5 этапов заполнено</span>
+					<span class="acc acc--bad" id="wmAcc">
+						<i aria-hidden="true"></i>
+						Черновая оценка
+					</span>
+				</div>
+			</div>
+
+			<section class="main">
+				<div class="wrap layout">
+					<div class="steps">
+						<!-- ШАГ 1 -->
+						<article class="step hue--cu" id="s1">
+							<div class="step__head">
+								<span class="step__n">01</span>
+								<div>
+									<h2 class="step__t">Объект</h2>
+									<p class="step__d">
+										Тип объекта задаёт коэффициент одновременности по умолчанию — насколько
+										вероятно, что приборы работают вместе.
+									</p>
+								</div>
+							</div>
+							<div class="obj-grid" id="wmObjects"></div>
+							<div class="people">
+								<span class="people__l">Людей на объекте</span>
+								<span class="stepper">
+									<button type="button" id="wmPeopleMinus" aria-label="Меньше людей">−</button>
+									<input
+										class="input mono"
+										type="number"
+										id="wmPeople"
+										min="1"
+										max="30"
+										value="2"
+										aria-label="Количество людей"
+									/>
+									<button type="button" id="wmPeoplePlus" aria-label="Больше людей">+</button>
+								</span>
+								<span class="people__out" id="wmPeopleOut">2 человека</span>
+							</div>
+							<p class="hint" id="wmObjHint"></p>
+						</article>
+
+						<!-- ШАГ 2 -->
+						<article class="step hue--ar" id="s2">
+							<div class="step__head">
+								<span class="step__n">02</span>
+								<div>
+									<h2 class="step__t">Каталог приборов</h2>
+									<p class="step__d">
+										Нажмите на прибор — он добавится с типовыми параметрами. Мощность помечена как
+										ориентировочная, пока вы не уточните её по шильдику.
+									</p>
+								</div>
+							</div>
+							<div class="cat-bar">
+								<div
+									class="ctabs"
+									id="wmCatTabs"
+									role="group"
+									aria-label="Категории приборов"
+								></div>
+								<label class="search">
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										aria-hidden="true"
+									>
+										<circle cx="11" cy="11" r="8" />
+										<line x1="21" y1="21" x2="16.65" y2="16.65" />
+									</svg>
+									<input
+										type="search"
+										id="wmCatSearch"
+										placeholder="Найти прибор…"
+										aria-label="Поиск прибора"
+									/>
+								</label>
+							</div>
+							<div class="cat-grid" id="wmCatalog"></div>
+							<button
+								type="button"
+								class="adv-toggle"
+								id="wmCustomToggle"
+								aria-expanded="false"
+								style="margin-top: 0.8rem"
+							>
+								Добавить свой прибор, которого нет в списке
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.4"
+									stroke-linecap="round"
+									aria-hidden="true"
+								>
+									<polyline points="6 9 12 15 18 9" />
+								</svg>
+							</button>
+							<div class="custom" id="wmCustom" hidden>
+								<div class="custom__grid">
+									<label class="f">
+										<span class="f__l">Название</span>
+										<input
+											class="input"
+											type="text"
+											id="cName"
+											placeholder="Например: тёплый пол"
+										/>
+									</label>
+									<label class="f">
+										<span class="f__l">Мощность, Вт</span>
+										<input
+											class="input mono"
+											type="number"
+											id="cW"
+											min="1"
+											placeholder="1500"
+											inputmode="numeric"
+										/>
+									</label>
+									<label class="f">
+										<span class="f__l">Режим</span>
+										<select class="input select" id="cMode">
+											<option value="continuous">Постоянная работа</option>
+											<option value="cyclic">Циклическая работа</option>
+											<option value="thermo">Нагрев с термостатом</option>
+											<option value="inverter">Инвертор</option>
+											<option value="cycle">Отдельные циклы</option>
+											<option value="burst">Короткие включения</option>
+										</select>
+									</label>
+									<label class="f">
+										<span class="f__l">Часов в сутки</span>
+										<input
+											class="input mono"
+											type="number"
+											id="cHours"
+											min="0"
+											max="24"
+											step="0.5"
+											value="2"
+											inputmode="decimal"
+										/>
+									</label>
+								</div>
+								<button type="button" class="btn btn--cu btn--sm" id="cAdd">Добавить прибор</button>
+							</div>
+						</article>
+
+						<!-- ШАГ 3 -->
+						<article class="step hue--em" id="s3">
+							<div class="step__head">
+								<span class="step__n">03</span>
+								<div>
+									<h2 class="step__t">Режимы работы</h2>
+									<p class="step__d">
+										Мощность — сколько прибор потребляет
+										<b>во время работы</b>
+										. Энергия — мощность, умноженная на реальное время работы. Разверните прибор,
+										чтобы настроить режим.
+									</p>
+								</div>
+								<div class="step__act">
+									<span class="dev-count" id="wmDevCount">0</span>
+									<button type="button" class="mini" id="wmExpandAll">Развернуть всё</button>
+								</div>
+							</div>
+							<div class="dev-list" id="wmDevices"></div>
+						</article>
+
+						<!-- ШАГ 4 -->
+						<article class="step hue--br" id="s4">
+							<div class="step__head">
+								<span class="step__n">04</span>
+								<div>
+									<h2 class="step__t">Тариф на электроэнергию</h2>
+									<p class="step__d">
+										Ставка не задана по умолчанию: тарифы зависят от региона и категории
+										потребителя. Возьмите её из квитанции или посчитайте из суммы и расхода.
+									</p>
+								</div>
+							</div>
+							<div class="tar-top">
+								<label class="f">
+									<span class="f__l">Валюта</span>
+									<select class="input select" id="wmCurrency" style="min-width: 90px"></select>
+								</label>
+								<div class="f" style="flex: 1 1 240px">
+									<span class="f__l">Тарифных зон</span>
+									<div class="seg" role="group" aria-label="Число тарифных зон">
+										<button type="button" data-zones="1" aria-pressed="true">Одна</button>
+										<button type="button" data-zones="2" aria-pressed="false">День / ночь</button>
+										<button type="button" data-zones="3" aria-pressed="false">Три зоны</button>
+									</div>
+								</div>
+							</div>
+							<div class="zones" id="wmZones"></div>
+							<p class="zone-note" id="wmZoneNote"></p>
+							<div class="bill">
+								<p class="bill__t">Не знаете ставку? Посчитаем из квитанции</p>
+								<div class="bill__grid">
+									<label class="f">
+										<span class="f__l">Сумма за месяц</span>
+										<input
+											class="input mono"
+											type="number"
+											id="billSum"
+											min="0"
+											step="1"
+											placeholder="2400"
+											inputmode="decimal"
+										/>
+									</label>
+									<label class="f">
+										<span class="f__l">Расход, кВт·ч</span>
+										<input
+											class="input mono"
+											type="number"
+											id="billKwh"
+											min="1"
+											step="1"
+											placeholder="380"
+											inputmode="decimal"
+										/>
+									</label>
+									<button type="button" class="btn btn--ghost btn--sm" id="wmBillCalc">
+										Подставить ставку
+									</button>
+								</div>
+							</div>
+						</article>
+
+						<!-- ШАГ 5 -->
+						<article class="step hue--pa" id="s5">
+							<div class="step__head">
+								<span class="step__n">05</span>
+								<div>
+									<h2 class="step__t">Сеть и расширенные параметры</h2>
+									<p class="step__d">
+										Обычному пользователю заполнять это не обязательно. Параметры нужны для расчёта
+										тока, полной мощности и распределения по фазам.
+									</p>
+								</div>
+							</div>
+							<button type="button" class="adv-toggle" id="wmAdvToggle" aria-expanded="false">
+								Расширенные параметры
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.4"
+									stroke-linecap="round"
+									aria-hidden="true"
+								>
+									<polyline points="6 9 12 15 18 9" />
+								</svg>
+							</button>
+							<div class="adv" id="wmAdv" hidden>
+								<div class="f">
+									<span class="f__l">Фазность сети</span>
+									<div class="seg" role="group" aria-label="Фазность">
+										<button type="button" data-phases="1" aria-pressed="true">1 фаза</button>
+										<button type="button" data-phases="3" aria-pressed="false">3 фазы</button>
+									</div>
+									<span class="f__h">
+										В квартирах обычно одна фаза. В домах с мощной нагрузкой — три.
+									</span>
+								</div>
+								<label class="f">
+									<span class="f__l">Напряжение фазное, В</span>
+									<input
+										class="input mono"
+										type="number"
+										id="wmUPhase"
+										min="100"
+										max="300"
+										value="230"
+										inputmode="numeric"
+									/>
+									<span class="f__h">Между фазой и нулём. Обычно 220–230 В.</span>
+								</label>
+								<label class="f" id="wmULineField" hidden>
+									<span class="f__l">Напряжение линейное, В</span>
+									<input
+										class="input mono"
+										type="number"
+										id="wmULine"
+										min="170"
+										max="500"
+										value="400"
+										inputmode="numeric"
+									/>
+									<span class="f__h">Между фазами. Обычно 380–400 В.</span>
+								</label>
+								<div class="f">
+									<span class="f__l">Коэффициент одновременности объекта</span>
+									<span class="range">
+										<input
+											type="range"
+											id="wmKSim"
+											min="0.3"
+											max="1"
+											step="0.05"
+											value="0.85"
+											aria-label="Коэффициент одновременности"
+										/>
+										<b id="wmKSimOut">0,85</b>
+									</span>
+									<span class="f__h">Влияет только на расчётную нагрузку, не на энергию.</span>
+								</div>
+								<label class="f">
+									<span class="f__l">Расчётных дней в месяце</span>
+									<input
+										class="input mono"
+										type="number"
+										id="wmMonthDays"
+										min="1"
+										max="31"
+										step="0.44"
+										value="30.44"
+										inputmode="decimal"
+									/>
+									<span class="f__h">
+										30,44 — среднее по году. Влияет на среднесуточный расход.
+									</span>
+								</label>
+								<div class="f">
+									<span class="f__l">Пусковые токи</span>
+									<label class="check">
+										<input type="checkbox" id="wmStart" checked />
+										<span class="check__box" aria-hidden="true"></span>
+										<span>Показывать пусковой ток двигателей справочно</span>
+									</label>
+									<span class="f__h">На расчёт энергии не влияет.</span>
+								</div>
+							</div>
+						</article>
+					</div>
+
+					<!-- ЖИВАЯ СВОДКА -->
+					<aside class="live" aria-label="Текущие результаты расчёта">
+						<div class="live__head">
+							<span class="live__cap">Расчёт обновляется сразу</span>
+							<span class="live__cap mono" id="mCount">0</span>
+						</div>
+
+						<div class="live__group">
+							<span class="live__gt">Нагрузка</span>
+							<div class="mgrid">
+								<div class="m hue--cu">
+									<b id="mInst">0</b>
+									<span>кВт установленная</span>
+								</div>
+								<div class="m hue--em">
+									<b id="mCalc">0</b>
+									<span>кВт расчётная</span>
+								</div>
+								<div class="m hue--br">
+									<b id="mS">0</b>
+									<span>кВА полная</span>
+								</div>
+								<div class="m hue--ox">
+									<b id="mI">0</b>
+									<span>А расчётный ток</span>
+								</div>
+								<div class="m m--wide hue--ar">
+									<b id="mCos">0</b>
+									<span>cos φ общий</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="live__group">
+							<span class="live__gt">Энергия</span>
+							<div class="mgrid">
+								<div class="m hue--pa">
+									<b id="mDay">0</b>
+									<span>кВт·ч среднесуточно</span>
+								</div>
+								<div class="m hue--pa">
+									<b id="mMonth">0</b>
+									<span>кВт·ч за месяц</span>
+								</div>
+								<div class="m m--wide hue--mi">
+									<b id="mYear">0</b>
+									<span>кВт·ч за год</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="cost">
+							<div class="cost__row">
+								<span>Сутки</span>
+								<b id="mCostDay">—</b>
+							</div>
+							<div class="cost__row cost__row--hi">
+								<span>Месяц</span>
+								<b id="mCostMonth">—</b>
+							</div>
+							<div class="cost__row">
+								<span>Год</span>
+								<b id="mCostYear">—</b>
+							</div>
+						</div>
+
+						<div class="live__group">
+							<span class="live__gt">На человека · пик суток</span>
+							<div class="mgrid">
+								<div class="m hue--vi">
+									<b id="mPer">0</b>
+									<span>на человека/мес</span>
+								</div>
+								<div class="m hue--em">
+									<b id="mPeak">—</b>
+									<span>пиковый час</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="live__donut" id="wmLiveDonut"></div>
+
+						<div class="live__group">
+							<span class="live__gt">Больше всего потребляют</span>
+							<ul class="top" id="wmLiveTop"></ul>
+						</div>
+
+						<ul class="notes" id="wmLiveWarn"></ul>
+
+						<div class="live__acts">
+							<a href="#results" class="btn btn--cu btn--full">Подробные результаты</a>
+							<div class="live__row">
+								<button type="button" class="mini" id="wmCopy">Копировать</button>
+								<button type="button" class="mini" id="wmJson">JSON</button>
+							</div>
+						</div>
+					</aside>
+				</div>
+			</section>
+
+			<!-- РЕЗУЛЬТАТЫ -->
+			<section class="results" id="results">
+				<div class="wrap">
+					<div class="res-head">
+						<span class="eyebrow">Аналитика</span>
+						<h2 class="h2">Подробные результаты и графики</h2>
+						<p class="lead">
+							Графики показывают структуру расхода, самые тяжёлые приборы, время пика и накопление
+							за год. Все значения пересчитываются при изменении любого параметра.
+						</p>
+					</div>
+
+					<div class="chart-grid">
+						<article class="chart-card">
+							<h3 class="chart-card__t">Структура потребления</h3>
+							<p class="chart-card__d">
+								Доля категорий в месячном расходе. Цвета дополнены штриховкой и подписями — читаются
+								и без цвета.
+							</p>
+							<div id="rDonut"></div>
+						</article>
+						<article class="chart-card">
+							<h3 class="chart-card__t">Профиль суток</h3>
+							<p class="chart-card__d">
+								Когда расходуется энергия. Профиль строится по режимам приборов: чайник — утром и
+								вечером, бойлер — по водоразбору, освещение — вечером.
+							</p>
+							<div id="rHours"></div>
+						</article>
+						<article class="chart-card chart-card--wide">
+							<h3 class="chart-card__t">Потребление по приборам</h3>
+							<p class="chart-card__d">
+								Десять крупнейших потребителей за месяц с долей в общем расходе.
+							</p>
+							<div id="rBars"></div>
+						</article>
+						<article class="chart-card chart-card--wide">
+							<h3 class="chart-card__t">Накопление за год</h3>
+							<p class="chart-card__d">
+								Суммарный расход по месяцам при неизменных привычках. Сезонность отопления и
+								кондиционирования здесь не учитывается.
+							</p>
+							<div id="rCum"></div>
+						</article>
+					</div>
+
+					<div class="tbl-wrap">
+						<table class="tbl" id="wmTable"></table>
+					</div>
+					<div id="rZones" style="margin-top: 1rem"></div>
+
+					<div class="eng-grid">
+						<article class="eng-card">
+							<h3 class="eng-card__t">Мощности</h3>
+							<div class="eng-rows">
+								<div class="eng-row">
+									<span>Установленная</span>
+									<b>
+										<span id="eInst">0</span>
+										кВт
+									</b>
+								</div>
+								<div class="eng-row">
+									<span>После коэф. спроса</span>
+									<b>
+										<span id="eAfterSim">0</span>
+										кВт
+									</b>
+								</div>
+								<div class="eng-row">
+									<span>Коэф. одновременности</span>
+									<b id="eKSim">0</b>
+								</div>
+								<div class="eng-row eng-row--hi">
+									<span>Активная P</span>
+									<b>
+										<span id="eP">0</span>
+										кВт
+									</b>
+								</div>
+								<div class="eng-row">
+									<span>Реактивная Q</span>
+									<b>
+										<span id="eQ">0</span>
+										квар
+									</b>
+								</div>
+								<div class="eng-row eng-row--hi">
+									<span>Полная S</span>
+									<b>
+										<span id="eS">0</span>
+										кВА
+									</b>
+								</div>
+								<div class="eng-row">
+									<span>cos φ общий</span>
+									<b id="eCos">0</b>
+								</div>
+							</div>
+						</article>
+						<article class="eng-card eng-card--wide">
+							<h3 class="eng-card__t">Ток и распределение по фазам</h3>
+							<p class="formula" id="eFormula"></p>
+							<div id="ePhases" style="margin-top: 0.8rem"></div>
+							<p class="formula" id="eStart"></p>
+						</article>
+						<article class="eng-card">
+							<h3 class="eng-card__t">Приборы высокой мощности</h3>
+							<ul class="heavy" id="rHeavy"></ul>
+						</article>
+						<article class="eng-card eng-card--wide">
+							<h3 class="eng-card__t">Возможные источники повышенного расхода</h3>
+							<ul class="insight" id="rCauses"></ul>
+						</article>
+						<article class="eng-card">
+							<h3 class="eng-card__t">Замечания к данным</h3>
+							<ul class="notes" id="rWarn"></ul>
+						</article>
+						<article class="eng-card eng-card--wide">
+							<h3 class="eng-card__t">Использованные допущения</h3>
+							<ul class="assump" id="rAssump"></ul>
+						</article>
+					</div>
+
+					<div class="disc">
+						<h3 class="disc__t">Достоверность и ограничения</h3>
+						<p>
+							Результат —
+							<b>оценка</b>
+							на основе введённых режимов и мощностей, а не показания электросчётчика. Паспортная
+							мощность — потребление во время работы, а не среднее за сутки. Установленная мощность
+							и одновременная нагрузка — разные величины. Фактический расход зависит от погоды,
+							состояния техники, привычек и качества сети.
+							<b>
+								Расчёт не является основанием для выбора сечения кабеля, номиналов автоматов и
+								защитных устройств
+							</b>
+							— для этого нужны отдельные проверки по нормам с учётом способа прокладки, длины
+							линии, токов КЗ и состояния заземления. Ориентировочные мощности отмечены знаком ≈ —
+							уточните их по шильдику, это главный источник погрешности.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- ИНСТРУМЕНТЫ -->
+			<section class="tools" id="tools">
+				<div class="wrap">
+					<div class="tools__grid">
+						<article class="tool-card">
+							<h3 class="tool-card__t">Сохранение расчётов</h3>
+							<div class="save-row">
+								<label class="f">
+									<span class="f__l">Название расчёта</span>
+									<input
+										class="input"
+										type="text"
+										id="wmSaveName"
+										placeholder="Дом, зимний режим"
+									/>
+								</label>
+								<button type="button" class="btn btn--cu btn--sm" id="wmSave">Сохранить</button>
+							</div>
+							<ul class="saves" id="wmSaves"></ul>
+							<div class="live__row" style="margin-top: 0.8rem">
+								<button type="button" class="mini" id="wmNew">Новый расчёт</button>
+								<button type="button" class="mini" id="wmReset">Сбросить всё</button>
+							</div>
+						</article>
+
+						<article class="tool-card">
+							<h3 class="tool-card__t">Экспорт и перенос</h3>
+							<p class="hint" style="margin: 0 0 0.8rem">
+								PDF формируется через печать браузера: в открывшемся окне выберите «Сохранить как
+								PDF». Отчёт содержит исходные данные, параметры, результаты, графики и пояснения.
+							</p>
+							<div class="live__acts">
+								<button
+									type="button"
+									class="btn btn--cu btn--full"
+									id="wmPdf2"
+									onclick="document.getElementById('wmPdf').click()"
+								>
+									Скачать PDF-отчёт
+								</button>
+								<div class="live__row">
+									<button
+										type="button"
+										class="mini"
+										onclick="document.getElementById('wmCopy').click()"
+									>
+										Копировать показатели
+									</button>
+									<button
+										type="button"
+										class="mini"
+										onclick="document.getElementById('wmJson').click()"
+									>
+										Экспорт JSON
+									</button>
+								</div>
+								<label class="mini" style="text-align: center; cursor: pointer">
+									Импорт JSON
+									<input type="file" id="wmImport" accept="application/json,.json" class="sr" />
+								</label>
+							</div>
+						</article>
+
+						<article class="tool-card tool-card--wide">
+							<div class="test-head">
+								<h3 class="tool-card__t" style="margin: 0">Самопроверка расчётного ядра</h3>
+								<span class="acc acc--ok" id="wmTestBadge">
+									<i aria-hidden="true"></i>
+									—
+								</span>
+								<button
+									type="button"
+									class="mini"
+									id="wmTestToggle"
+									aria-expanded="false"
+									style="margin-left: auto"
+								>
+									Показать сценарии
+								</button>
+							</div>
+							<p class="hint" style="margin: 0 0 0.7rem">
+								Ядро отделено от интерфейса и проверяется на сценариях с известными исходными
+								данными: чистая нагрузка, циклический холодильник, короткие включения, программа
+								стирки, нагрев воды, одно- и трёхфазный ток, агрегация cos φ, тарифные зоны,
+								балансировка фаз.
+							</p>
+							<div class="core-fail" id="wmCoreFail" hidden>
+								Часть проверок не пройдена. Результаты расчёта могут быть некорректны — сообщите об
+								этом инженеру.
+							</div>
+							<div class="test-box" id="wmTestBox" hidden><div id="wmTests"></div></div>
+						</article>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<div class="wrap">
+				<div class="foot__grid">
+					<div>
+						<a href="index.html" class="brand">
+							<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+								<rect class="bm-plate" x="3" y="3" width="34" height="34" rx="3" />
+								<path class="bm-line" d="M7 11h26M7 29h26" />
+								<polygon class="bm-bolt" points="21,9 12,21 18,21 17,31 26,19 20,19" />
+							</svg>
+							<span class="brand__txt">
+								<span class="brand__name">WordMaster</span>
+								<span class="brand__sub">Донецк · Макеевка</span>
+							</span>
+						</a>
+						<p class="foot__about">
+							Инженерный подряд: замер сети, проект, сборка щитов, монтаж и сервис систем
+							гарантированного электроснабжения. Калькулятор даёт оценку — точные параметры
+							определяются на замере.
+						</p>
+					</div>
+					<div>
+						<h3 class="foot__h">Разделы</h3>
+						<div class="foot__links">
+							<a href="index.html">Главная</a>
+							<a href="#s1">Объект и приборы</a>
+							<a href="#results">Результаты и графики</a>
+							<a href="#tools">Сохранение и экспорт</a>
+						</div>
+					</div>
+					<div>
+						<h3 class="foot__h">Контакты</h3>
+						<div class="foot__c">
+							<div>
+								<span class="foot__l">Телефон инженера</span>
+								<a href="tel:+79491203890" class="foot__v foot__v--big">+7 (949) 120-38-90</a>
+							</div>
+							<div>
+								<span class="foot__l">Почта</span>
+								<a href="mailto:zakaz@wordmaster.ru" class="foot__v">zakaz@wordmaster.ru</a>
+							</div>
+							<div>
+								<span class="foot__l">Офис</span>
+								<span class="foot__v foot__v--sm">Донецк, ул. Артёма, 128</span>
+							</div>
+							<div>
+								<span class="foot__l">Склад</span>
+								<span class="foot__v foot__v--sm">Макеевка, ул. Московская, 44</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="foot__bot">
+					<div>
+						<p class="foot__copy">
+							©
+							<span id="wmYear">2026</span>
+							WordMaster. Расчёт носит оценочный характер.
+						</p>
+						<p class="foot__req">Донецк · Макеевка · Пн–Вс 9:00–21:00</p>
+					</div>
+					<a href="#top" class="mini">Наверх</a>
+				</div>
+			</div>
+		</footer>
+
+		<div class="bar">
+			<span class="bar__m">
+				<b>
+					<span id="bMonth">0</span>
+					кВт·ч/мес
+				</b>
+				<span>расход</span>
+			</span>
+			<span class="bar__m">
+				<b id="bCost">—</b>
+				<span>стоимость</span>
+			</span>
+			<span class="bar__m">
+				<b>
+					<span id="bCalc">0</span>
+					кВт
+				</b>
+				<span>нагрузка</span>
+			</span>
+			<a href="#results" class="bar__go">
+				Итоги
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.4"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<line x1="5" y1="12" x2="19" y2="12" />
+					<polyline points="12 5 19 12 12 19" />
+				</svg>
+			</a>
+		</div>
+
+		<div class="undo" id="wmUndo" hidden>
+			<span id="wmUndoText">Удалено</span>
+			<button type="button" id="wmUndoBtn">Вернуть</button>
+		</div>
+		<div class="flash" id="wmFlash" hidden></div>
+		<span class="sr" id="wmLive" aria-live="polite"></span>
+	</body>
+</html>

@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Отзывы клиентов — WordMaster · Донецк и Макеевка</title>
+		<meta
+			name="description"
+			content="Отзывы клиентов WordMaster о подборе и монтаже стабилизаторов, инверторов и аккумуляторов. Читайте реальные оценки и оставьте свой отзыв."
+		/>
+		<meta name="theme-color" content="#FFFFFF" />
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%23FFFFFF' stroke='%233E8F7C' stroke-width='2'/%3E%3Cpolygon points='17,6 8,17 15,17 14,26 23,15 16,15' fill='%231F6B5A'/%3E%3C/svg%3E"
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/reviews.css" />
+
+		<!-- Необязательно: подключение серверного хранилища отзывов.
+     Без этого блока отзывы сохраняются в браузере посетителя.
+<script>
+  window.REVIEWS_CONFIG = {
+    endpoint: '/wp-json/wordmaster/v1/reviews',
+    nonce: ''
+  }
+</script>
+-->
+		<script src="js/reviews.js" defer></script>
+	</head>
+	<body id="top">
+		<header class="header" id="siteHeader">
+			<div class="wrap header__in">
+				<a href="index.html" class="brand" aria-label="WordMaster — на главную">
+					<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+						<rect class="bm-plate" x="3" y="3" width="34" height="34" rx="3" />
+						<path class="bm-line" d="M7 11h26M7 29h26" />
+						<polygon class="bm-bolt" points="21,9 12,21 18,21 17,31 26,19 20,19" />
+					</svg>
+					<span class="brand__txt">
+						<span class="brand__name">WordMaster</span>
+						<span class="brand__sub">Донецк · Макеевка</span>
+					</span>
+				</a>
+
+				<nav class="header__nav" aria-label="Основная навигация">
+					<a href="index.html" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Главная
+					</a>
+					<a href="catalog.html" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Каталог
+					</a>
+					<a href="calculator.html" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Калькулятор
+					</a>
+					<a href="reviews.html" class="term term--live" aria-current="page">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Отзывы
+					</a>
+					<a href="index.html#contacts" class="term">
+						<span class="term__screw" aria-hidden="true">
+							<svg viewBox="0 0 20 20">
+								<circle cx="10" cy="10" r="8.4" />
+								<circle cx="10" cy="10" r="5" />
+								<path d="M6.4 10h7.2" />
+							</svg>
+						</span>
+						Контакты
+					</a>
+				</nav>
+
+				<div class="header__act">
+					<a href="tel:+79491203890" class="header__tel">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path
+								d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+							/>
+						</svg>
+						+7 (949) 120-38-90
+					</a>
+					<button class="btn btn--gr btn--sm header__cta" id="headerReviewBtn" type="button">
+						Оставить отзыв
+					</button>
+					<button
+						class="burger"
+						id="burgerBtn"
+						type="button"
+						aria-expanded="false"
+						aria-controls="mobileMenu"
+						aria-label="Открыть меню"
+					>
+						<i></i>
+						<i></i>
+						<i></i>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<div class="menu" id="mobileMenu" aria-hidden="true">
+			<nav class="menu__block" aria-label="Мобильная навигация">
+				<a href="index.html" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Главная
+				</a>
+				<a href="catalog.html" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Каталог
+				</a>
+				<a href="calculator.html" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Калькулятор
+				</a>
+				<a href="reviews.html" class="term term--live">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Отзывы
+				</a>
+				<a href="index.html#contacts" class="term">
+					<span class="term__screw" aria-hidden="true">
+						<svg viewBox="0 0 20 20">
+							<circle cx="10" cy="10" r="8.4" />
+							<circle cx="10" cy="10" r="5" />
+							<path d="M6.4 10h7.2" />
+						</svg>
+					</span>
+					Контакты
+				</a>
+			</nav>
+			<div class="menu__lead">
+				<a href="tel:+79491203890" class="menu__tel">+7 (949) 120-38-90</a>
+				<button class="btn btn--gr btn--full" id="mobileReviewBtn" type="button">
+					Оставить отзыв
+				</button>
+			</div>
+		</div>
+
+		<main>
+			<section class="rv-hero">
+				<div class="wrap">
+					<nav class="crumbs" aria-label="Хлебные крошки">
+						<a href="index.html">WordMaster</a>
+						<span aria-hidden="true">/</span>
+						<span aria-current="page">Отзывы</span>
+					</nav>
+					<div class="rv-hero__grid">
+						<div>
+							<span class="eyebrow">Обратная связь</span>
+							<h1 class="rv-hero__title">
+								Отзывы
+								<em>клиентов</em>
+							</h1>
+							<p class="rv-hero__sub">
+								Здесь собраны оценки и рассказы людей, которым мы подбирали и монтировали
+								стабилизаторы, инверторы и аккумуляторы. Читайте, фильтруйте по оценке и делитесь
+								собственным опытом.
+							</p>
+							<p class="rv-hero__note">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+									<path d="m9 12 2 2 4-4" />
+								</svg>
+								<span>
+									<strong>Только настоящие отзывы.</strong>
+									Мы не публикуем выдуманные тексты — на страницеappear только то, что оставили сами
+									клиенты.
+								</span>
+							</p>
+						</div>
+						<div class="rv-hero__act">
+							<button class="btn btn--gr" id="rvHeroBtn" type="button">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M12 20h9" />
+									<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+								</svg>
+								Оставить отзыв
+							</button>
+							<a href="catalog.html" class="btn btn--ghost">Перейти в каталог</a>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="rv-body">
+				<div class="wrap">
+					<div class="rv-summary rv" id="rvSummary" hidden>
+						<div class="rv-summary__score">
+							<span class="rv-summary__avg" id="rvAvg">0,0</span>
+							<span
+								class="rv-summary__stars"
+								id="rvAvgStars"
+								role="img"
+								aria-label="Средняя оценка"
+							></span>
+							<span class="rv-summary__total" id="rvTotal">0 отзывов</span>
+						</div>
+						<ul class="rv-dist" id="rvDist"></ul>
+					</div>
+
+					<div class="rv-toolbar">
+						<div
+							class="rv-filters"
+							id="rvFilters"
+							role="group"
+							aria-label="Фильтр отзывов по оценке"
+						>
+							<button type="button" class="rv-chip" data-filter="all" aria-pressed="true">
+								Все отзывы
+							</button>
+							<button type="button" class="rv-chip" data-filter="5" aria-pressed="false">
+								5
+								<svg class="star star--on" viewBox="0 0 24 24" aria-hidden="true">
+									<path
+										d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"
+									/>
+								</svg>
+							</button>
+							<button type="button" class="rv-chip" data-filter="4" aria-pressed="false">
+								4
+								<svg class="star star--on" viewBox="0 0 24 24" aria-hidden="true">
+									<path
+										d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"
+									/>
+								</svg>
+							</button>
+						</div>
+						<button
+							type="button"
+							class="rv-sort"
+							id="rvSort"
+							data-dir="new"
+							aria-label="Изменить порядок сортировки"
+						>
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<line x1="12" y1="5" x2="12" y2="19" />
+								<polyline points="19 12 12 19 5 12" />
+							</svg>
+							<span>Сначала новые</span>
+						</button>
+						<p class="rv-count" id="rvCount">
+							<b>0</b>
+							отзывов
+						</p>
+					</div>
+
+					<div class="rv-grid" id="rvGrid"></div>
+
+					<div class="rv-empty" id="rvEmpty">
+						<span class="rv-empty__icon" aria-hidden="true">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.7"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+							</svg>
+						</span>
+						<h2 class="rv-empty__title" id="rvEmptyTitle">Пока нет отзывов</h2>
+						<p class="rv-empty__text" id="rvEmptyText">
+							Здесь появятся реальные отзывы клиентов. Ваш может стать первым — расскажите, как
+							прошла работа.
+						</p>
+						<button class="btn btn--gr" id="rvEmptyBtn" type="button">Написать первый отзыв</button>
+					</div>
+
+					<div class="rv-more" id="rvMore" hidden>
+						<p class="rv-more__text" id="rvMoreText"></p>
+						<button class="btn btn--ghost rv-more__btn" id="rvMoreBtn" type="button">
+							Показать ещё
+						</button>
+					</div>
+
+					<p class="rv-source" id="rvSource" hidden>
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<circle cx="12" cy="12" r="10" />
+							<line x1="12" y1="16" x2="12" y2="12" />
+							<line x1="12" y1="8" x2="12.01" y2="8" />
+						</svg>
+						<span></span>
+					</p>
+
+					<div class="rv-cta rv">
+						<div>
+							<h2 class="rv-cta__t">Расскажите о своём опыте</h2>
+							<p class="rv-cta__s">
+								Пара предложений о замерах, монтаже и работе оборудования поможет другим людям
+								сделать выбор. Это займёт минуту.
+							</p>
+						</div>
+						<button class="btn btn--gr" id="rvCtaBtn" type="button">Оставить отзыв</button>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<div class="wrap">
+				<div class="foot__grid">
+					<div>
+						<a href="index.html" class="brand">
+							<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+								<rect class="bm-plate" x="3" y="3" width="34" height="34" rx="3" />
+								<path class="bm-line" d="M7 11h26M7 29h26" />
+								<polygon class="bm-bolt" points="21,9 12,21 18,21 17,31 26,19 20,19" />
+							</svg>
+							<span class="brand__txt">
+								<span class="brand__name">WordMaster</span>
+								<span class="brand__sub">Донецк · Макеевка</span>
+							</span>
+						</a>
+						<p class="foot__about">
+							Инженерный подряд: замер сети, проект, сборка щитов, монтаж и сервис систем
+							гарантированного электроснабжения.
+						</p>
+					</div>
+					<nav aria-label="Разделы">
+						<h3 class="foot__h">Разделы</h3>
+						<div class="foot__block">
+							<a href="index.html" class="term">
+								<span class="term__screw" aria-hidden="true">
+									<svg viewBox="0 0 20 20">
+										<circle cx="10" cy="10" r="8.4" />
+										<circle cx="10" cy="10" r="5" />
+										<path d="M6.4 10h7.2" />
+									</svg>
+								</span>
+								Главная
+							</a>
+							<a href="catalog.html" class="term">
+								<span class="term__screw" aria-hidden="true">
+									<svg viewBox="0 0 20 20">
+										<circle cx="10" cy="10" r="8.4" />
+										<circle cx="10" cy="10" r="5" />
+										<path d="M6.4 10h7.2" />
+									</svg>
+								</span>
+								Каталог
+							</a>
+							<a href="calculator.html" class="term">
+								<span class="term__screw" aria-hidden="true">
+									<svg viewBox="0 0 20 20">
+										<circle cx="10" cy="10" r="8.4" />
+										<circle cx="10" cy="10" r="5" />
+										<path d="M6.4 10h7.2" />
+									</svg>
+								</span>
+								Калькулятор
+							</a>
+							<a href="reviews.html" class="term term--live">
+								<span class="term__screw" aria-hidden="true">
+									<svg viewBox="0 0 20 20">
+										<circle cx="10" cy="10" r="8.4" />
+										<circle cx="10" cy="10" r="5" />
+										<path d="M6.4 10h7.2" />
+									</svg>
+								</span>
+								Отзывы
+							</a>
+						</div>
+					</nav>
+					<div>
+						<h3 class="foot__h">Контакты</h3>
+						<div class="foot__c">
+							<div>
+								<span class="foot__l">Телефон инженера</span>
+								<a href="tel:+79491203890" class="foot__v foot__v--big">+7 (949) 120-38-90</a>
+							</div>
+							<div>
+								<span class="foot__l">Почта</span>
+								<a href="mailto:zakaz@wordmaster.ru" class="foot__v">zakaz@wordmaster.ru</a>
+							</div>
+							<div>
+								<span class="foot__l">Офис</span>
+								<span class="foot__v foot__v--sm">Донецк, ул. Артёма, 128</span>
+							</div>
+							<div>
+								<span class="foot__l">График</span>
+								<span class="foot__v foot__v--sm">Пн–Вс 9:00–21:00</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="foot__bot">
+					<div>
+						<p class="foot__copy">
+							©
+							<span id="siteYear">2026</span>
+							WordMaster. Отзывы публикуются от имени их авторов.
+						</p>
+						<p class="foot__req">Донецк · Макеевка · Пн–Вс 9:00–21:00</p>
+					</div>
+					<a href="#top" class="foot__up">
+						<span>Наверх</span>
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.4"
+							stroke-linecap="round"
+							aria-hidden="true"
+						>
+							<line x1="12" y1="19" x2="12" y2="5" />
+							<polyline points="5 12 12 5 19 12" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		</footer>
+
+		<!-- ФОРМА ОТЗЫВА -->
+		<div
+			class="rv-modal"
+			id="reviewModal"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="rvModalTitle"
+			aria-hidden="true"
+		>
+			<div class="rv-modal__panel">
+				<button class="rv-modal__x" id="rvClose" type="button" aria-label="Закрыть форму">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.2"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<line x1="18" y1="6" x2="6" y2="18" />
+						<line x1="6" y1="6" x2="18" y2="18" />
+					</svg>
+				</button>
+
+				<div id="rvFormWrap">
+					<div class="rv-modal__head">
+						<span class="eyebrow">Ваше мнение</span>
+						<h2 class="rv-modal__title" id="rvModalTitle">Оставить отзыв</h2>
+						<p class="rv-modal__sub">
+							Расскажите, что понравилось и что можно улучшить. Отзыв появится на странице сразу
+							после отправки.
+						</p>
+					</div>
+
+					<p class="rv-formerr" id="rvFormError" hidden></p>
+
+					<form id="rvForm" novalidate>
+						<div class="field" id="gName">
+							<label class="field__l" for="rvName">Как вас зовут</label>
+							<input
+								class="input"
+								type="text"
+								id="rvName"
+								maxlength="60"
+								autocomplete="given-name"
+								placeholder="Например, Александр"
+							/>
+							<span class="field__err">Введите имя — хотя бы две буквы</span>
+						</div>
+
+						<div class="field" id="gRating">
+							<span class="field__l" id="rvStarsLabel">Ваша оценка</span>
+							<div
+								class="rv-stars"
+								id="rvStars"
+								role="radiogroup"
+								aria-labelledby="rvStarsLabel"
+							></div>
+							<span class="rv-stars__hint" id="rvStarHint">Выберите оценку</span>
+							<span class="field__err">Поставьте оценку от 1 до 5 звёзд</span>
+						</div>
+
+						<div class="field" id="gText">
+							<label class="field__l" for="rvText">
+								Текст отзыва
+								<i>
+									<span id="rvChars">0</span>
+									/ 1200
+								</i>
+							</label>
+							<textarea
+								class="ta"
+								id="rvText"
+								maxlength="1200"
+								placeholder="Что делали, как прошёл замер и монтаж, как работает оборудование…"
+							></textarea>
+							<span class="field__err">
+								Напишите хотя бы 10 символов — так отзыв будет полезнее
+							</span>
+						</div>
+
+						<button class="btn btn--gr btn--full" id="rvSubmit" type="submit">
+							<span id="rvSubmitText">Отправить отзыв</span>
+							<span class="spin" id="rvSpin" aria-hidden="true"></span>
+						</button>
+						<p class="privacy">
+							Отзыв публикуется с указанным именем. Контакты и телефон не требуются.
+						</p>
+					</form>
+				</div>
+
+				<div class="rv-done" id="rvSuccess" hidden>
+					<span class="rv-done__i" aria-hidden="true">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.4"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M20 6 9 17l-5-5" />
+						</svg>
+					</span>
+					<h2 class="rv-done__t">Отзыв отправлен</h2>
+					<p class="rv-done__s">Спасибо! Он уже опубликован и появился в списке на странице.</p>
+					<div class="rv-done__card">
+						<span class="rv-done__name" id="rvSuccessName">—</span>
+						<span class="rv-done__stars" id="rvSuccessStars"></span>
+					</div>
+					<div class="rv-done__a">
+						<button class="btn btn--ghost" id="rvAgain" type="button">Написать ещё</button>
+						<button class="btn btn--gr" id="rvDoneClose" type="button">Готово</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="rv-toast" id="rvToast" hidden></div>
+		<span class="sr" id="rvLive" aria-live="polite"></span>
+	</body>
+</html>
